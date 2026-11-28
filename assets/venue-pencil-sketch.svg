@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" role="img" aria-labelledby="title desc">
+  <title id="title">Pencil sketch of Taj Convention Center</title>
+  <desc id="desc">A hand-drawn line illustration inspired by the low, symmetrical facade, central gabled entrance, columns, and front walls of Taj Convention Center.</desc>
+  <g fill="none" stroke="#536b59" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="1.7" opacity=".84">
+      <!-- main roof and broad, low wings -->
+      <path d="m72 91 16-31 73-2 19-19 48 1 32-22 34 22 47 1 21 19 70 3 16 29M76 94l15-29 68-2 21-18 47 1 32-21 31 22 45 1 22 18 68 3 14 27"/>
+      <path d="m181 47 78-1 77 2M195 52l64-1 63 2M88 61l84-2m177 1 82 3"/>
+      <!-- central entrance porch with shallow gable -->
+      <path d="m190 91 14-25 56-27 57 28 14 26M194 93l15-25 51-25 53 26 15 24M205 67l55 1 53 1"/>
+      <path d="M210 91V72h18v19m5 0V71h18v20m12 0V71h18v20m5 0V72h18v19"/>
+      <path d="M243 91V76c0-8 7-13 17-13s17 5 17 13v15m-29 0V77c0-5 5-9 12-9s12 4 12 9v14"/>
+      <!-- windows and details across the front -->
+      <path d="M99 76h18v17H99zm25 0h18v17h-18zm255 0h18v17h-18zm25 0h18v17h-18z"/>
+      <path d="M103 80h10m-10 4h10m-10 4h10m260-8h10m-10 4h10m-10 4h10M151 72v23m219-23v23"/>
+      <path d="M76 96h368M81 100h359M93 96v34m334-34v34M105 100v27m310-27v27"/>
+      <!-- entrance steps -->
+      <path d="M229 94h61m-57 5h53m-49 5h45m-39 5h32"/>
+      <!-- foreground boundary walls and gate piers -->
+      <path d="M36 151h83v-23H87v-28m397 51h-81v-23h31v-28M35 155h88m273 0h90M45 159h68m292 0h68"/>
+      <path d="M37 128h50v27H37zm396 0h50v27h-50zm8 5h34m-34 5h34M45 133h34m-34 5h34M245 113h30"/>
+      <path d="M117 128h20m266 0h-20M159 59h17m168 0h18"/>
+    </g>
+    <!-- light second pencil passes make the lines feel hand sketched -->
+    <g stroke-width=".75" opacity=".4">
+      <path d="m69 94 18-35 76-3 18-19 49 2 32-23 35 23 47 1 22 20 74 3 18 34M185 49l74-2 77 3m-132 19 53-28 57 29m-111 5h18m8 0h17m12 0h17m9 0h18M94 98h332M98 104v26m326-26v26M232 95h55m-48 8h42m-35 8h28M39 153h79m295 0h70"/>
+      <path d="m185 44 19 1m-104 21-5 9m327-8 6 9m-99-17 9 3m-151 1 9-4m-78 29 7 1m298-1 8 2M43 131l3 19m33-18-2 17m368-17-2 17m34-18 1 18"/>
+      <path d="M212 72v18m-5-18v18m26-18v18m-4-18v18m53-18v18m5-18v18m25-18v18m4-18v18M257 70c-9 2-12 6-12 11m27-11c8 2 11 6 11 11"/>
+    </g>
+    <path d="M25 166c75-2 145 2 229 0s164-1 245 1" stroke="#aa9b65" stroke-width="1.1" opacity=".75"/>
+  </g>
+</svg>

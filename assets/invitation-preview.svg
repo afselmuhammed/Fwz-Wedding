@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#fcfaf5"/>
+      <stop offset="1" stop-color="#eee7d9"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#98794d"/>
+      <stop offset=".5" stop-color="#d5bd85"/>
+      <stop offset="1" stop-color="#98794d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#paper)"/>
+  <rect x="34" y="34" width="1132" height="562" rx="4" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <rect x="46" y="46" width="1108" height="538" rx="3" fill="none" stroke="#cdbd9a" stroke-width="1"/>
+  <g fill="none" stroke="#8c4650" stroke-width="2" opacity=".65">
+    <path d="M85 500c90-75 61-191 165-282m-109 212c-34-5-53-27-59-59 31 1 53 20 59 59Zm72-87c-7-35 5-63 35-82 13 29 3 58-35 82Zm-14 40c31-25 61-27 91-11-21 25-51 31-91 11Zm35-103c-8-35 2-64 29-85 16 28 10 58-29 85Z"/>
+    <path d="M1115 500c-90-75-61-191-165-282m109 212c34-5 53-27 59-59-31 1-53 20-59 59Zm-72-87c7-35-5-63-35-82-13 29-3 58 35 82Zm14 40c-31-25-61-27-91-11 21 25 51 31 91 11Zm-35-103c8-35-2-64-29-85-16 28-10 58 29 85Z"/>
+  </g>
+  <text x="600" y="126" text-anchor="middle" fill="#806746" font-size="25" font-family="Georgia,serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</text>
+  <text x="600" y="195" text-anchor="middle" fill="#997c4d" font-size="15" letter-spacing="5" font-family="Georgia,serif">TOGETHER WITH THEIR FAMILIES</text>
+  <text x="600" y="290" text-anchor="middle" fill="#672c38" font-size="57" font-family="Georgia,serif">Mohammed Fawas</text>
+  <text x="600" y="342" text-anchor="middle" fill="#ae8f5d" font-size="34" font-family="Georgia,serif">&amp;</text>
+  <text x="600" y="408" text-anchor="middle" fill="#672c38" font-size="58" font-family="Georgia,serif">Risha Parwin</text>
+  <path d="M510 444h180" stroke="#cdbd9a"/>
+  <text x="600" y="487" text-anchor="middle" fill="#6a5a4a" font-size="22" letter-spacing="3" font-family="Georgia,serif">WEDNESDAY · 23 DECEMBER 2026</text>
+  <text x="600" y="525" text-anchor="middle" fill="#897c68" font-size="16" letter-spacing="3" font-family="Georgia,serif">TAJ CONVENTION CENTER · CHEMMAD</text>
+</svg>
