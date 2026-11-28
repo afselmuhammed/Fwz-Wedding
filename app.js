@@ -243,15 +243,19 @@
   function addCouplePhoto(slot, source, name) {
     if (!source) return;
     const container = $(`[data-photo-slot="${slot}"] .portrait-placeholder__art`);
+    if (!container) return;
     const image = new Image();
     image.alt = `${name} — wedding portrait`;
-    image.loading = "lazy";
+    image.loading = "eager";
     image.onload = () => {
       $(".portrait-placeholder__initial", container).hidden = true;
       $(".portrait-placeholder__caption", container).hidden = true;
-      container.append(image);
     };
-    image.onerror = () => showToast(`Could not load the ${slot} photo. Check its path in wedding-config.js.`);
+    image.onerror = () => {
+      image.remove();
+      showToast(`Could not load the ${slot} photo. Check its path in wedding-config.js.`);
+    };
+    container.append(image);
     image.src = source;
   }
   addCouplePhoto("groom", config.couple.groom.photo, config.couple.groom.name);
