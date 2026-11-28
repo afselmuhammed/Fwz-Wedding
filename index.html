@@ -8,11 +8,17 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Mohammed Fawas &amp; Risha Parwin — Wedding Invitation">
     <meta property="og:description" content="With the blessings of Allah and the love of our families, we joyfully invite you to celebrate our wedding. 23 December 2026 · Chemmad.">
-    <meta property="og:image" content="assets/official-wedding-card.jpeg">
+    <meta property="og:url" content="https://fawas-risha.vercel.app/">
+    <meta property="og:image" content="https://fawas-risha.vercel.app/assets/social-banner.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Wedding invitation banner for Mohammed Fawas and Risha Parwin, December 23, 2026 at Taj Convention Center, Chemmad.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mohammed Fawas &amp; Risha Parwin — Wedding Invitation">
     <meta name="twitter:description" content="23 December 2026 · Taj Convention Center, Chemmad">
-    <meta name="twitter:image" content="assets/official-wedding-card.jpeg">
+    <meta name="twitter:image" content="https://fawas-risha.vercel.app/assets/social-banner.png">
+    <link rel="canonical" href="https://fawas-risha.vercel.app/">
     <title>Mohammed Fawas &amp; Risha Parwin — Wedding Invitation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,12 +104,11 @@
             </div>
             <canvas class="scratch-card__cover" id="scratch-canvas" aria-label="Scratch here to reveal the wedding date"></canvas>
             <span class="scratch-card__instruction" id="scratch-instruction">
-              <svg class="scratch-card__swipe-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <svg class="scratch-card__hand-icon" viewBox="0 0 48 48" aria-hidden="true">
                 <path d="M17 24V13a3 3 0 0 1 6 0v9-12a3 3 0 0 1 6 0v12-9a3 3 0 0 1 6 0v12-6a3 3 0 0 1 6 0v12c0 8-5 13-13 13h-2c-5 0-8-2-11-6l-6-8a3 3 0 0 1 5-4l3 4"/>
-                <path class="scratch-card__swipe-arrow" d="M5 8h17m0 0-5-5m5 5-5 5"/>
+                <path d="M5 8h17m0 0-5-5m5 5-5 5"/>
               </svg>
-              <strong>Scratch to reveal</strong>
-              <span>Use your finger or mouse across the card</span>
+              Scratch to reveal
             </span>
             <span class="scratch-card__corner scratch-card__corner--tl" aria-hidden="true"></span>
             <span class="scratch-card__corner scratch-card__corner--br" aria-hidden="true"></span>
@@ -162,11 +167,10 @@
             <p class="venue-card__label">The celebration</p>
             <h3 data-venue>Taj Convention Center</h3>
             <img class="venue-card__sketch" src="assets/venue-pencil-sketch.svg" alt="Pencil-style sketch of the convention centre facade">
-            <p class="venue-card__place" data-address>Chemmad, Malappuram</p>
+            <p class="venue-card__place" data-address>Chemmad</p>
             <span class="venue-card__rule"></span>
             <p class="venue-card__date" data-date-long>Wednesday · 23 December 2026</p>
             <p class="venue-card__time" data-time>11:00 AM</p>
-            <img class="venue-card__directions-art" src="assets/arrival-directions.svg" alt="Directions to Taj Convention Center: Kakkad side, continue past Chemmad town; about 0.6 km from the town centre, the venue is on the left. Parappanangadi side, pass Kariparamba and the venue is on the left. Calicut side, travel via Thalappara, turn left at Chemmad Junction, then continue about 0.6 km to the venue on the left.">
             <a class="button button--gold venue-card__directions-link" id="directions-link" href="https://www.google.com/maps/search/?api=1&amp;query=Taj+Convention+Center%2C+Chemmad%2C+Malappuram%2C+Kerala" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
             <button class="button button--venue-download" id="preview-card" type="button">Preview Wedding Card <span aria-hidden="true">↗</span></button>
           </div>
@@ -213,33 +217,48 @@
       const openButtonFallback = document.getElementById("open-invitation");
       const musicButtonFallback = document.getElementById("music-control");
       let fallbackAudio = null;
-      const stopFallbackMusic = () => fallbackAudio?.pause();
+      let fallbackPlayRequest = 0;
+      const stopFallbackMusic = () => {
+        fallbackPlayRequest += 1;
+        fallbackAudio?.pause();
+        musicButtonFallback?.classList.remove("is-playing");
+        musicButtonFallback?.setAttribute("aria-pressed", "false");
+        musicButtonFallback?.setAttribute("aria-label", "Play background music");
+      };
       window.addEventListener("pagehide", stopFallbackMusic);
       window.addEventListener("beforeunload", stopFallbackMusic);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") stopFallbackMusic();
+      });
       const playMusicFallback = async () => {
+        const requestId = ++fallbackPlayRequest;
         const musicSource = window.WEDDING_CONFIG?.music?.src || "assets/wedding-nasheed.mp3";
         if (!fallbackAudio) {
           fallbackAudio = new Audio(musicSource);
           fallbackAudio.loop = true;
           fallbackAudio.volume = .5;
         }
+        musicButtonFallback?.classList.add("is-playing");
+        musicButtonFallback?.setAttribute("aria-pressed", "true");
+        musicButtonFallback?.setAttribute("aria-label", "Pause music");
         try {
           await fallbackAudio.play();
-          musicButtonFallback?.classList.add("is-playing");
-          musicButtonFallback?.setAttribute("aria-pressed", "true");
-          musicButtonFallback?.setAttribute("aria-label", "Pause music");
+          if (requestId !== fallbackPlayRequest || fallbackAudio.paused) return;
         } catch (error) {
+          if (requestId !== fallbackPlayRequest) return;
+          musicButtonFallback?.classList.remove("is-playing");
+          musicButtonFallback?.setAttribute("aria-pressed", "false");
           musicButtonFallback?.setAttribute("aria-label", "Music unavailable");
           console.error("Wedding music could not be played.", error);
         }
       };
       musicButtonFallback?.addEventListener("click", async () => {
         if (musicButtonFallback.dataset.ready) return;
-        if (fallbackAudio && !fallbackAudio.paused) {
+        if (musicButtonFallback.getAttribute("aria-pressed") === "true") {
+          fallbackPlayRequest += 1;
           fallbackAudio.pause();
           musicButtonFallback.classList.remove("is-playing");
           musicButtonFallback.setAttribute("aria-pressed", "false");
-          musicButtonFallback.setAttribute("aria-label", "Play music");
           musicButtonFallback.setAttribute("aria-label", "Play background music");
           return;
         }

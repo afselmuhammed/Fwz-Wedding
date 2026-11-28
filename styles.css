@@ -350,12 +350,8 @@ button:focus-visible, a:focus-visible, canvas:focus-visible {
 .scratch-card__place { max-width: 100%; margin-top: 9px; padding: 0 8px; color: var(--muted); font-size: clamp(12px, 3.4vw, 15px); letter-spacing: .12em; line-height: 1.4; }
 .scratch-card__cover { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; transition: opacity .8s ease; }
 .scratch-card.is-revealed .scratch-card__cover { opacity: 0; pointer-events: none; }
-.scratch-card__instruction { position: absolute; z-index: 1; top: 50%; left: 50%; display: flex; width: min(86%, 340px); flex-direction: column; align-items: center; gap: 6px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.68); border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(245,248,239,.48)); color: #294735; text-align: center; box-shadow: 0 8px 24px rgba(33,58,42,.18), inset 0 1px 0 rgba(255,255,255,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: none; transform: translate(-50%,-50%); }
-.scratch-card__swipe-icon { width: 38px; height: 38px; margin-bottom: 1px; fill: none; stroke: #527658; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; animation: swipe-cue 1.25s ease-in-out infinite; }
-.scratch-card__swipe-arrow { stroke: #aa9b65; stroke-width: 2.6; }
-@keyframes swipe-cue { 0%, 100% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
-.scratch-card__instruction strong { font-family: var(--display); font-size: clamp(21px,5.5vw,27px); font-weight: 500; line-height: 1.1; }
-.scratch-card__instruction span { color: #5e6f61; font-size: clamp(11px,3vw,13px); letter-spacing: .025em; }
+.scratch-card__instruction { position: absolute; z-index: 1; top: 50%; left: 50%; display: flex; width: max-content; max-width: calc(100% - 36px); align-items: center; justify-content: center; gap: 9px; color: #fffdf5; font-family: var(--serif); font-size: clamp(13px,3.6vw,16px); font-weight: 600; letter-spacing: .13em; line-height: 1.4; text-align: center; text-shadow: 0 2px 7px rgba(29,47,34,.62); text-transform: uppercase; white-space: nowrap; pointer-events: none; transform: translate(-50%,-50%); transition: opacity .3s ease; }
+.scratch-card__hand-icon { width: 25px; height: 25px; flex: 0 0 auto; fill: none; stroke: #fffdf5; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.1; filter: drop-shadow(0 2px 4px rgba(29,47,34,.58)); }
 .scratch-card.is-revealed .scratch-card__instruction { opacity: 0; }
 .scratch-card__corner { position: absolute; z-index: 1; width: 23px; height: 23px; border-color: rgba(255,255,255,.9); border-style: solid; pointer-events: none; }
 .scratch-card__corner--tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
@@ -458,11 +454,6 @@ button:focus-visible, a:focus-visible, canvas:focus-visible {
 .venue-card__rule { display: block; width: 54px; height: 1px; margin: 20px auto; background: var(--champagne); }
 .venue-card__date { margin: 0 0 5px; color: var(--ink); font-size: 16px; }
 .venue-card__time { margin: 0 0 22px; color: var(--muted); font-size: 14px; letter-spacing: .1em; }
-.venue-card__directions-art { display: block; width: min(100%, 440px); height: auto; margin: 22px auto 17px; border: 1px solid rgba(170,155,101,.3); border-radius: 8px; box-shadow: 0 12px 28px rgba(46,72,57,.08); }
-.venue-card__directions-link { margin: 0 auto 12px; background: rgba(255,255,255,.52); border-color: rgba(104,132,105,.42); color: var(--burgundy); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 8px 22px rgba(46,72,57,.08); }
-.venue-card__directions-link:hover { background: rgba(255,255,255,.82); color: var(--burgundy-dark); }
-.venue-card__directions-link span { color: var(--champagne); }
-
 .button { position: relative; z-index: 1; display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 13px; padding: 0 19px; border: 1px solid var(--champagne); cursor: pointer; font-size: 14px; letter-spacing: .05em; text-decoration: none; transition: background .25s ease,color .25s ease,transform .25s ease; }
 .button:hover { transform: translateY(-2px); }
 .button--gold { background: var(--burgundy); color: #fffaf0; }
@@ -471,6 +462,7 @@ button:focus-visible, a:focus-visible, canvas:focus-visible {
 .button--venue-download { margin: 12px auto 0; border-color: rgba(46,72,57,.38); background: rgba(255,255,255,.65); color: var(--burgundy); }
 .button--venue-download:hover { background: var(--burgundy); color: #fffefa; }
 .button--venue-download span { color: var(--champagne); }
+.venue-card__directions-link { margin: 8px auto 0; }
 .card-preview { width: min(94vw, 760px); max-width: none; max-height: 92dvh; padding: 0; overflow: visible; border: 1px solid rgba(170,155,101,.5); border-radius: 12px; background: #fbf8f0; box-shadow: 0 24px 80px rgba(24,37,29,.32); }
 .card-preview::backdrop { background: rgba(23,32,26,.72); backdrop-filter: blur(6px); }
 .card-preview__panel { position: relative; display: grid; justify-items: center; gap: 12px; padding: 22px; }

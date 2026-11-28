@@ -20,7 +20,7 @@ window.WEDDING_CONFIG = {
     timeLabel: "11:00 AM",
     timezone: "Asia/Kolkata",
     venue: "Taj Convention Center",
-    address: "Chemmad, Malappuram"
+    address: "Chemmad"
   },
   location: {
     mapsUrl: "https://www.google.com/maps/place/Taj+Convention+Centre/@11.0426058,75.9076731,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba64d64cf6333a9:0x378eed8717641332!8m2!3d11.0426058!4d75.9076731!16s%2Fg%2F11b5phxv4l?entry=tts&g_ep=EgoyMDI2MDkzMC4wIPu8ASoASAFQAw%3D%3D&skid=3153da7d-a383-444a-8193-006eaae84ced",
@@ -99,7 +99,8 @@ window.WEDDING_CONFIG = {
     label: "Wedding nasheed"
   },
   assets: {
-    officialCard: "assets/official-wedding-card.jpeg"
+    officialCard: "assets/official-wedding-card.jpeg",
+    socialPreview: "assets/social-banner.png"
   },
   theme: {
     ivory: "#f6f8f2",
@@ -112,7 +113,7 @@ window.WEDDING_CONFIG = {
     url: ""
   },
   social: {
-    siteUrl: "",
-    shareTitle: ""
+    siteUrl: "https://fawas-risha.vercel.app",
+    shareTitle: "Wedding Invitation · Mohammed Fawas & Risha Parwin"
   }
 };

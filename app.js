@@ -8,7 +8,7 @@
     },
     wedding: {
       date: "2026-12-23", time: "11:00", timeLabel: "11:00 AM",
-      timezone: "Asia/Kolkata", venue: "Taj Convention Center", address: "Chemmad, Malappuram"
+      timezone: "Asia/Kolkata", venue: "Taj Convention Center", address: "Chemmad"
     },
     location: { mapsUrl: "", qrUrl: "", venueCoordinates: null, routes: [] },
     invitationMessage: "With the blessings of Allah and the love of our families, we joyfully invite you to celebrate our wedding.",
@@ -141,15 +141,23 @@
   $('meta[name="twitter:image"]').content = $('meta[property="og:image"]').content;
   if (config.social.siteUrl) {
     const siteUrl = config.social.siteUrl.replace(/\/+$/, "");
-    $('meta[property="og:image"]').content = `${siteUrl}/${(config.assets && config.assets.officialCard) || "assets/official-wedding-card.jpeg"}`;
-    const canonical = document.createElement("link");
-    canonical.rel = "canonical";
+    const shareImage = (config.assets && config.assets.socialPreview) || "assets/social-banner.png";
+    $('meta[property="og:image"]').content = `${siteUrl}/${shareImage.replace(/^\/+/, "")}`;
+    $('meta[name="twitter:image"]').content = $('meta[property="og:image"]').content;
+    let canonical = $('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
     canonical.href = siteUrl;
-    document.head.append(canonical);
-    const ogUrl = document.createElement("meta");
-    ogUrl.setAttribute("property", "og:url");
+    let ogUrl = $('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement("meta");
+      ogUrl.setAttribute("property", "og:url");
+      document.head.append(ogUrl);
+    }
     ogUrl.content = siteUrl;
-    document.head.append(ogUrl);
   }
 
   function showToast(message) {
@@ -483,6 +491,7 @@
   const musicButton = $("#music-control");
   const musicPreferenceKey = "fawas-risha-music";
   let savedMusicPreference = "off";
+  let musicRequestId = 0;
   try {
     savedMusicPreference = sessionStorage.getItem(musicPreferenceKey) || "off";
   } catch (error) {
@@ -500,6 +509,7 @@
     musicButton.title = label;
   };
   async function turnMusicOn() {
+    const requestId = ++musicRequestId;
     if (!config.music.src) {
       showToast("Add a licensed music file path in wedding-config.js to enable music.");
       return;
@@ -516,34 +526,32 @@
         showToast("The configured music file could not be loaded.");
       }, { once: true });
     }
+    window.clearInterval(fadeTimer);
+    musicButton.classList.add("is-playing");
+    musicButton.setAttribute("aria-pressed", "true");
+    setMusicLabel("Pause music");
     try {
       await audio.play();
+      if (requestId !== musicRequestId || audio.paused) return;
       savedMusicPreference = "playing";
       saveMusicPreference(savedMusicPreference);
-      window.clearInterval(fadeTimer);
-      musicButton.classList.add("is-playing");
-      musicButton.setAttribute("aria-pressed", "true");
-      setMusicLabel("Pause music");
       fadeTimer = window.setInterval(() => {
         if (!audio) return;
         audio.volume = Math.min(.5, audio.volume + .04);
         if (audio.volume >= .5) window.clearInterval(fadeTimer);
       }, 80);
     } catch (error) {
+      if (requestId !== musicRequestId) return;
+      musicButton.classList.remove("is-playing");
+      musicButton.setAttribute("aria-pressed", "false");
       setMusicLabel("Music unavailable");
       showToast("The music file could not be played. Check its path and format.");
     }
   }
   function turnMusicOff() {
-    if (!audio) return;
+    musicRequestId += 1;
     window.clearInterval(fadeTimer);
-    fadeTimer = window.setInterval(() => {
-      audio.volume = Math.max(0, audio.volume - .06);
-      if (audio.volume <= 0) {
-        audio.pause();
-        window.clearInterval(fadeTimer);
-      }
-    }, 60);
+    if (audio) audio.pause();
     musicButton.classList.remove("is-playing");
     musicButton.setAttribute("aria-pressed", "false");
     setMusicLabel("Play music");
@@ -556,6 +564,7 @@
   });
   musicButton.dataset.ready = "true";
   const stopMusicOnExit = () => {
+    musicRequestId += 1;
     window.clearInterval(fadeTimer);
     if (audio) audio.pause();
     musicButton.classList.remove("is-playing");
@@ -566,6 +575,9 @@
   };
   window.addEventListener("pagehide", stopMusicOnExit);
   window.addEventListener("beforeunload", stopMusicOnExit);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") stopMusicOnExit();
+  });
 
   let invitationOpened = false;
   function openInvitation() {
