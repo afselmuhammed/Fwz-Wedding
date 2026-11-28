@@ -5,13 +5,13 @@ window.WEDDING_CONFIG = {
       name: "Mohammed Fawas",
       family: "S/o Mr. Haris Rahiman Kavungal & Mrs. Saniya Musliyarakath",
       town: "Chemmad, Malappuram",
-      photo: ""
+      photo: "assets/groom-photo.jpeg"
     },
     bride: {
       name: "Risha Parwin",
       family: "D/o Mr. Muhammed Ashraf Thattarakal & Mrs. Sainaba Pattayil",
       town: "Kuttikatoor, Kozhikode",
-      photo: ""
+      photo: "assets/bride-photo.jpeg"
     }
   },
   wedding: {
