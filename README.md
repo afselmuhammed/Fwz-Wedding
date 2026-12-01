@@ -1,8 +1,8 @@
-# Mohammed Fawas & Risha Parwin — Wedding Invitation
+# Muhammed Favas & Risha Parvin — Wedding Invitation
 
 A lightweight, mobile-first wedding invitation made with plain HTML, CSS, and JavaScript. No build step or package dependencies are required. The script and body fonts load from Google Fonts with system fallbacks.
 
-The opening pairs a soft sage watercolor-inspired palette with botanical details, script names, and a clean sans-serif body font. The visual treatment is original and keeps the supplied wedding card available as a download.
+The invitation pairs a soft sage palette with botanical details, script names, and a clean sans-serif body font. The supplied wedding card remains available as a download.
 
 ## Run locally
 

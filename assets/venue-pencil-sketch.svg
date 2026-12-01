@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" role="img" aria-labelledby="title desc">
   <title id="title">Pencil sketch of Taj Convention Center</title>
   <desc id="desc">A hand-drawn line illustration inspired by the low, symmetrical facade, central gabled entrance, columns, and front walls of Taj Convention Center.</desc>
-  <g fill="none" stroke="#536b59" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#7b6767" stroke-linecap="round" stroke-linejoin="round">
     <g stroke-width="1.7" opacity=".84">
       <!-- main roof and broad, low wings -->
       <path d="m72 91 16-31 73-2 19-19 48 1 32-22 34 22 47 1 21 19 70 3 16 29M76 94l15-29 68-2 21-18 47 1 32-21 31 22 45 1 22 18 68 3 14 27"/>
@@ -27,6 +27,6 @@
       <path d="m185 44 19 1m-104 21-5 9m327-8 6 9m-99-17 9 3m-151 1 9-4m-78 29 7 1m298-1 8 2M43 131l3 19m33-18-2 17m368-17-2 17m34-18 1 18"/>
       <path d="M212 72v18m-5-18v18m26-18v18m-4-18v18m53-18v18m5-18v18m25-18v18m4-18v18M257 70c-9 2-12 6-12 11m27-11c8 2 11 6 11 11"/>
     </g>
-    <path d="M25 166c75-2 145 2 229 0s164-1 245 1" stroke="#aa9b65" stroke-width="1.1" opacity=".75"/>
+    <path d="M25 166c75-2 145 2 229 0s164-1 245 1" stroke="#aa8b62" stroke-width="1.1" opacity=".75"/>
   </g>
 </svg>

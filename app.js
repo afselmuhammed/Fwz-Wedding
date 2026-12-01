@@ -3,8 +3,8 @@
 
   const config = window.WEDDING_CONFIG || {
     couple: {
-      groom: { name: "Mohammed Fawas", family: "", town: "", photo: "" },
-      bride: { name: "Risha Parwin", family: "", town: "", photo: "" }
+      groom: { name: "Muhammed Favas", family: "", town: "", photo: "" },
+      bride: { name: "Risha Parvin", family: "", town: "", photo: "" }
     },
     wedding: {
       date: "2026-12-23", time: "11:00", timeLabel: "11:00 AM",
@@ -26,6 +26,7 @@
   const intro = $("#intro");
   const openButton = $("#open-invitation");
   const toast = $("#toast");
+  let invitationOpened = false;
   let toastTimer;
 
   const weddingDateParts = config.wedding.date.split("-").map(Number);
@@ -86,7 +87,7 @@
   $$("[data-family='bride']").forEach((element) => { element.textContent = config.couple.bride.family; });
   $$("[data-town='groom']").forEach((element) => { element.textContent = config.couple.groom.town; });
   $$("[data-town='bride']").forEach((element) => { element.textContent = config.couple.bride.town; });
-  $$("[data-initial='groom']").forEach((element) => { element.textContent = config.couple.groom.name.trim().charAt(0); });
+  $$(`[data-initial='groom']`).forEach((element) => { element.textContent = "F"; });
   $$("[data-initial='bride']").forEach((element) => { element.textContent = config.couple.bride.name.trim().charAt(0); });
   $$("[data-date-long]").forEach((element) => { element.textContent = dateLong; });
   $$("[data-date-short]").forEach((element) => { element.textContent = dateShort; });
@@ -101,9 +102,9 @@
           : `${config.wedding.venue.toUpperCase()} · ${config.wedding.address.split(",")[0].toUpperCase()}`;
   });
   const invitationMessage = config.invitationMessage.replace(
-    /Mohammed Fawas/g,
+    /Muhammed Favas/g,
     config.couple.groom.name
-  ).replace(/Risha Parwin/g, config.couple.bride.name);
+  ).replace(/Risha Parvin/g, config.couple.bride.name);
   $(".invitation__message").innerHTML = invitationMessage
     .split(/\n{2,}/)
     .map((paragraph) => `<span>${escapeHtml(paragraph).replace(/\n/g, "<br>")}</span>`)
@@ -168,22 +169,6 @@
   }
 
   const shareText = () => `${config.social.shareTitle || document.title}\n\n${config.couple.groom.name} & ${config.couple.bride.name}\n${dateLong} · ${config.wedding.timeLabel}\n${config.wedding.venue}, ${config.wedding.address}\n\n${config.social.siteUrl || window.location.href}`;
-  const shareOnWhatsApp = () => {
-    const url = `https://wa.me/?text=${encodeURIComponent(shareText())}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-  $("#share-whatsapp").addEventListener("click", shareOnWhatsApp);
-  $("#share-top").addEventListener("click", () => {
-    if (navigator.share) {
-      navigator.share({ title: document.title, text: shareText(), url: config.social.siteUrl || window.location.href })
-        .catch((error) => {
-          if (error.name !== "AbortError") shareOnWhatsApp();
-        });
-    } else {
-      shareOnWhatsApp();
-    }
-  });
-
   const calendarButton = $("#calendar-button");
   calendarButton.addEventListener("click", () => {
     const startUtc = targetDate.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -191,7 +176,7 @@
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Wedding Invitation//Fawas and Risha//EN",
+      "PRODID:-//Wedding Invitation//Muhammed Favas and Risha Parvin//EN",
       "CALSCALE:GREGORIAN",
       "BEGIN:VEVENT",
       "UID:fawas-risha-wedding-20261223@invitation.local",
@@ -248,6 +233,7 @@
     image.alt = `${name} — wedding portrait`;
     image.loading = "eager";
     image.onload = () => {
+      image.classList.add("is-loaded");
       $(".portrait-placeholder__initial", container).hidden = true;
       $(".portrait-placeholder__caption", container).hidden = true;
     };
@@ -381,35 +367,34 @@
   scratchCanvas.dataset.ready = "true";
 
   function scatterPetals() {
-    const roseShades = [
-      ["#f8d7de", "#d78c9d"], ["#f6d2da", "#c97c90"], ["#fbe5e4", "#d69ba0"]
+    const autumnPetalShades = [
+      ["#d0b58d", "#8b6747"], ["#c5a477", "#9b7650"], ["#dbc69f", "#79593d"]
     ];
-    const flowers = ["\u2740", "\u273f", "\u2741"];
-    const autumnLeaves = ["\uD83C\uDF42", "\uD83C\uDF41"];
+    const flowers = ["❦", "❧", "✿"];
     for (let index = 0; index < 9; index += 1) {
       const petal = document.createElement("span");
       const motif = index % 3;
       if (motif === 0) {
         petal.className = "petal petal--autumn";
-        petal.textContent = autumnLeaves[Math.floor(Math.random() * autumnLeaves.length)];
+        petal.textContent = flowers[Math.floor(Math.random() * flowers.length)];
         petal.style.fontSize = `${17 + Math.random() * 5}px`;
       } else if (motif === 1) {
         petal.className = "petal petal--flower";
         petal.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-        petal.style.color = "#d78c9d";
+        petal.style.color = ["#8b6747", "#aa8056", "#bd9a6b"][Math.floor(Math.random() * 3)];
         petal.style.fontSize = `${14 + Math.random() * 5}px`;
       } else {
         petal.className = "petal petal--rose";
-        const shade = roseShades[Math.floor(Math.random() * roseShades.length)];
+        const shade = autumnPetalShades[Math.floor(Math.random() * autumnPetalShades.length)];
         petal.style.background = `linear-gradient(145deg, ${shade[0]}, ${shade[1]})`;
         petal.style.setProperty("--petal-size", `${10 + Math.random() * 6}px`);
       }
       petal.style.left = `${Math.random() * 100}%`;
-      petal.style.setProperty("--duration", `${7 + Math.random() * 2}s`);
+      petal.style.setProperty("--duration", `${9 + Math.random() * 3}s`);
       petal.style.setProperty("--drift", `${Math.round(Math.random() * 90 - 45)}px`);
       petal.style.animationDelay = `${Math.random() * .8}s`;
       $("#date-reveal").append(petal);
-      window.setTimeout(() => petal.remove(), 9500);
+      window.setTimeout(() => petal.remove(), 12500);
     }
   }
   function launchScratchFountains() {
@@ -420,7 +405,7 @@
       const fountain = document.createElement("span");
       fountain.className = `scratch-fountain scratch-fountain--${side}`;
       const sparkHues = ["#cf7551", "#d99832", "#cf6683"];
-      for (let index = 0; index < 16; index += 1) {
+      for (let index = 0; index < 24; index += 1) {
         const spark = document.createElement("i");
         spark.className = "scratch-fountain__spark";
         spark.style.setProperty("--spark-x", `${Math.round(Math.random() * 108 - 54)}px`);
@@ -432,7 +417,7 @@
       }
       layer.append(fountain);
     });
-    for (let index = 0; index < 8; index += 1) {
+    for (let index = 0; index < 18; index += 1) {
       const sparkle = document.createElement("span");
       sparkle.className = "scratch-fountain__twinkle";
       sparkle.textContent = "\u2726";
@@ -452,23 +437,36 @@
     });
     if (!visibleSections.length) return;
     const petal = document.createElement("span");
-    petal.className = "petal";
-    petal.textContent = Math.random() > .5 ? "✿" : "❀";
+    petal.className = "petal petal--autumn";
+    petal.textContent = Math.random() > .5 ? "❦" : "❧";
     petal.style.left = `${Math.random() * 100}%`;
-    petal.style.setProperty("--duration", `${5 + Math.random() * 2}s`);
+    petal.style.setProperty("--duration", `${9 + Math.random() * 3}s`);
     petal.style.setProperty("--drift", `${Math.round(Math.random() * 90 - 45)}px`);
     const section = visibleSections[Math.floor(Math.random() * visibleSections.length)];
     section.append(petal);
-    window.setTimeout(() => petal.remove(), 7500);
+    window.setTimeout(() => petal.remove(), 12500);
   }
 
   continueButton.addEventListener("click", () => $("#countdown").scrollIntoView({ behavior: "smooth" }));
 
   const revealItems = $$(".reveal");
+  let revealObserver = null;
+  function resetSectionReveals() {
+    revealItems.forEach((item) => {
+      item.classList.remove("is-visible");
+      if (revealObserver) {
+        revealObserver.unobserve(item);
+        revealObserver.observe(item);
+      }
+    });
+  }
   if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
+    revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        if (!invitationOpened) return;
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
       });
     }, { threshold: .12 });
     revealItems.forEach((item) => revealObserver.observe(item));
@@ -583,7 +581,6 @@
     if (document.visibilityState === "hidden") stopMusicOnExit();
   });
 
-  let invitationOpened = false;
   function openInvitation() {
     if (invitationOpened) return;
     invitationOpened = true;
@@ -592,17 +589,19 @@
     intro.classList.add("is-opening");
     window.setTimeout(() => {
       intro.classList.add("is-closing");
-      document.body.classList.remove("is-locked");
-      window.setTimeout(() => {
+      const finishOpening = () => {
         intro.hidden = true;
-        $("#invitation").scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 360);
+        document.body.classList.remove("is-locked");
+        resetSectionReveals();
+      };
+      const motionDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+      window.setTimeout(finishOpening, motionDuration);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         window.setInterval(() => {
           if (!document.hidden) driftOnePetal();
         }, 14000);
       }
-    }, 120);
+    }, 40);
   }
   openButton.addEventListener("click", openInvitation);
   openButton.dataset.ready = "true";

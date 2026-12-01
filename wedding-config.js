@@ -2,13 +2,13 @@
 window.WEDDING_CONFIG = {
   couple: {
     groom: {
-      name: "Mohammed Fawas",
+      name: "Muhammed Favas",
       family: "S/o Mr. Haris Rahiman Kavungal & Mrs. Saniya Musliyarakath",
       town: "Chemmad, Malappuram",
       photo: "assets/groom-photo.jpeg"
     },
     bride: {
-      name: "Risha Parwin",
+      name: "Risha Parvin",
       family: "D/o Mr. Muhammed Ashraf Thattarakal & Mrs. Sainaba Pattayil",
       town: "Kuttikatoor, Kozhikode",
       photo: "assets/bride-photo.jpeg"
@@ -92,7 +92,7 @@ window.WEDDING_CONFIG = {
       }
     ]
   },
-  invitationMessage: "With the blessings of Allah and the love of our families, we joyfully invite you to celebrate the wedding ceremony of Mohammed Fawas and Risha Parwin.\n\nYour presence and prayers will make our special day even more meaningful.",
+  invitationMessage: "With the blessings of Allah and the love of our families, we joyfully invite you to celebrate the wedding ceremony of Muhammed Favas and Risha Parvin.\n\nYour presence and prayers will make our special day even more meaningful.",
   closingMessage: "Your presence is the greatest gift. We look forward to celebrating this beautiful beginning with you.",
   music: {
     src: "assets/wedding-nasheed.mp3",
@@ -114,6 +114,6 @@ window.WEDDING_CONFIG = {
   },
   social: {
     siteUrl: "https://fawas-risha.vercel.app",
-    shareTitle: "Wedding Invitation · Mohammed Fawas & Risha Parwin"
+    shareTitle: "Wedding Invitation · Muhammed Favas & Risha Parvin"
   }
 };
